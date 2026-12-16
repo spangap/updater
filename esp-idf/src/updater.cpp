@@ -152,9 +152,17 @@ bool updaterTrigger(bool force, std::string& err) {
 }
 
 void cliCmd(const char* args) {
-    if (cliWantsHelp(args)) {
+    if (strcmp(args, "help") == 0) {
         cliPrintf("%-*s apply a staged firmware update (-f: bypass state guard)\n",
                   CLI_HELP_COL, "updater [-f]");
+        return;
+    }
+    if (cliWantsHelp(args)) {
+        cliPrintf("usage: updater [-f]\n");
+        cliPrintf("  (no args)   reboot into the updater partition to flash the image staged\n");
+        cliPrintf("              at /flashme.bin; refused if it would overwrite the state\n");
+        cliPrintf("              partition (or has no partition table)\n");
+        cliPrintf("  -f          skip that state guard\n");
         return;
     }
     bool force = (strstr(args, "-f") != nullptr);
